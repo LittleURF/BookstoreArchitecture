@@ -8,6 +8,7 @@ export interface Book {
   pageCount: number;
   price: number;
   currencyCode: string;
+  authorId: string | null;
 }
 
 export interface BookCreateRequest {
@@ -15,6 +16,7 @@ export interface BookCreateRequest {
   pageCount: number;
   price: number;
   currencyCode: string;
+  authorId: string;
 }
 
 @Injectable({ providedIn: 'root' })

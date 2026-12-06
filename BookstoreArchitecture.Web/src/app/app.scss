@@ -95,6 +95,14 @@ h1 {
   gap: clamp(2rem, 5vw, 4rem);
 }
 
+.collection-column {
+  min-width: 0;
+}
+
+.author-directory {
+  margin-top: 3.5rem;
+}
+
 .section-heading,
 .details-heading {
   display: flex;
@@ -125,6 +133,47 @@ h1 {
 
 .book-list {
   border-top: 1px solid var(--line);
+}
+
+.author-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.author-mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7ecdf;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.author-card h3 {
+  margin-bottom: 0.25rem;
+  font-size: 0.98rem;
+}
+
+.author-card p,
+.field-hint {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .book-card {
@@ -255,9 +304,9 @@ label {
   font-weight: 600;
 }
 
-input {
+input,
+select {
   width: 100%;
-  min-width: 0;
   padding: 0.75rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 0.45rem;
@@ -267,7 +316,12 @@ input {
   font-size: 0.88rem;
 }
 
-input:focus {
+input {
+  min-width: 0;
+}
+
+input:focus,
+select:focus {
   border-color: var(--accent);
   outline: 3px solid #537a551f;
 }
@@ -285,6 +339,11 @@ input:focus {
 
 .submit-button {
   margin-top: 0.7rem;
+}
+
+.panel-divider {
+  margin: 2rem 0 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
 .empty-state {

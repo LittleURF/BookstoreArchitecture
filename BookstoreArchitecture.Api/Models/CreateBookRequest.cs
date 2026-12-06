@@ -4,4 +4,5 @@ public sealed record CreateBookRequest(
     string Title,
     int PageCount,
     decimal Price,
-    string CurrencyCode);
+    string CurrencyCode,
+    Guid AuthorId);

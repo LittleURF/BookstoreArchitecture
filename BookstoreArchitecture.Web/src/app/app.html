@@ -21,72 +21,123 @@
   }
 
   <div class="content-grid">
-    <section class="collection" aria-labelledby="collection-title" [attr.aria-busy]="loading()">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">AVAILABLE NOW</p>
-          <h2 id="collection-title">The collection</h2>
-        </div>
-        <span class="book-count">{{ books().length }} {{ books().length === 1 ? 'book' : 'books' }}</span>
-      </div>
-
-      @if (loading()) {
-        <p class="empty-state">Loading the collection…</p>
-      } @else if (books().length === 0) {
-        <div class="empty-state">
-          <span class="empty-icon" aria-hidden="true">✦</span>
-          <h3>A fresh shelf</h3>
-          <p>There are no books yet. Add the first one to get started.</p>
-        </div>
-      } @else {
-        <div class="book-list">
-          @for (book of books(); track book.id) {
-            <article class="book-card">
-              <div class="book-cover" aria-hidden="true">
-                <span>{{ book.title.charAt(0).toUpperCase() }}</span>
-              </div>
-              <div class="book-info">
-                <h3>{{ book.title }}</h3>
-                <p>{{ book.pageCount }} pages</p>
-                <p class="book-price">{{ book.price | number: '1.2-2' }} {{ book.currencyCode }}</p>
-              </div>
-              <div class="book-actions">
-                <button class="button button-quiet" type="button" (click)="showDetails(book.id)">
-                  Details
-                </button>
-                <button
-                  class="button button-danger"
-                  type="button"
-                  [disabled]="deletingBookId() === book.id"
-                  (click)="deleteBook(book)"
-                >
-                  {{ deletingBookId() === book.id ? 'Deleting…' : 'Delete' }}
-                </button>
-              </div>
-            </article>
-          }
-        </div>
-      }
-
-      @if (selectedBook(); as book) {
-        <section class="details-panel" aria-labelledby="details-title">
-          <div class="details-heading">
-            <div>
-              <p class="eyebrow">BOOK DETAILS</p>
-              <h2 id="details-title">{{ book.title }}</h2>
-            </div>
-            <button class="close-button" type="button" aria-label="Close book details" (click)="closeDetails()">
-              ×
-            </button>
+    <div class="collection-column">
+      <section class="collection" aria-labelledby="collection-title" [attr.aria-busy]="loading()">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AVAILABLE NOW</p>
+            <h2 id="collection-title">The collection</h2>
           </div>
-          <dl class="details-list">
-            <div><dt>Pages</dt><dd>{{ book.pageCount }}</dd></div>
-            <div><dt>Price</dt><dd>{{ book.price | number: '1.2-2' }} {{ book.currencyCode }}</dd></div>
-            <div><dt>Book ID</dt><dd class="book-id">{{ book.id }}</dd></div>
-          </dl>
-        </section>
-      }
-    </section>
+          <span class="book-count">{{ books().length }} {{ books().length === 1 ? 'book' : 'books' }}</span>
+        </div>
+
+        @if (loading()) {
+          <p class="empty-state">Loading the collection…</p>
+        } @else if (books().length === 0) {
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <h3>A fresh shelf</h3>
+            <p>There are no books yet. Add the first one to get started.</p>
+          </div>
+        } @else {
+          <div class="book-list">
+            @for (book of books(); track book.id) {
+              <article class="book-card">
+                <div class="book-cover" aria-hidden="true">
+                  <span>{{ book.title.charAt(0).toUpperCase() }}</span>
+                </div>
+                <div class="book-info">
+                  <h3>{{ book.title }}</h3>
+                  <p>by {{ authorName(book.authorId) }}</p>
+                  <p>{{ book.pageCount }} pages</p>
+                  <p class="book-price">{{ book.price | number: '1.2-2' }} {{ book.currencyCode }}</p>
+                </div>
+                <div class="book-actions">
+                  <button class="button button-quiet" type="button" (click)="showDetails(book.id)">
+                    Details
+                  </button>
+                  <button
+                    class="button button-danger"
+                    type="button"
+                    [disabled]="deletingBookId() === book.id"
+                    (click)="deleteBook(book)"
+                  >
+                    {{ deletingBookId() === book.id ? 'Deleting…' : 'Delete' }}
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        }
+
+        @if (selectedBook(); as book) {
+          <section class="details-panel" aria-labelledby="details-title">
+            <div class="details-heading">
+              <div>
+                <p class="eyebrow">BOOK DETAILS</p>
+                <h2 id="details-title">{{ book.title }}</h2>
+              </div>
+              <button
+                class="close-button"
+                type="button"
+                aria-label="Close book details"
+                (click)="closeDetails()"
+              >
+                ×
+              </button>
+            </div>
+            <dl class="details-list">
+              <div><dt>Pages</dt><dd>{{ book.pageCount }}</dd></div>
+              <div><dt>Author</dt><dd>{{ authorName(book.authorId) }}</dd></div>
+              <div><dt>Price</dt><dd>{{ book.price | number: '1.2-2' }} {{ book.currencyCode }}</dd></div>
+              <div><dt>Book ID</dt><dd class="book-id">{{ book.id }}</dd></div>
+            </dl>
+          </section>
+        }
+      </section>
+
+      <section
+        class="author-directory"
+        aria-labelledby="authors-title"
+        [attr.aria-busy]="authorsLoading()"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE PEOPLE BEHIND THE BOOKS</p>
+            <h2 id="authors-title">Authors</h2>
+          </div>
+          <span class="book-count">
+            {{ authors().length }} {{ authors().length === 1 ? 'author' : 'authors' }}
+          </span>
+        </div>
+
+        @if (authorsLoading()) {
+          <p class="empty-state">Loading authors…</p>
+        } @else if (authors().length === 0) {
+          <div class="empty-state">
+            <h3>No authors yet</h3>
+            <p>Add an author to get started.</p>
+          </div>
+        } @else {
+          <div class="author-list">
+            @for (author of authors(); track author.id) {
+              <article class="author-card">
+                <div class="author-mark" aria-hidden="true">
+                  {{ author.firstName.charAt(0).toUpperCase() }}{{ author.lastName.charAt(0).toUpperCase() }}
+                </div>
+                <div>
+                  <h3>{{ author.firstName }} {{ author.lastName }}</h3>
+                  <p>
+                    Age {{ author.age }} · {{ author.books.length }}
+                    {{ author.books.length === 1 ? 'book' : 'books' }}
+                  </p>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    </div>
 
     <aside class="add-panel" aria-labelledby="add-title">
       <p class="eyebrow">GROW THE COLLECTION</p>
@@ -104,6 +155,23 @@
           required
           maxlength="200"
         />
+
+        <label for="authorId">Author</label>
+        <select
+          id="authorId"
+          name="authorId"
+          [(ngModel)]="newBook.authorId"
+          required
+          [disabled]="authorsLoading() || authors().length === 0"
+        >
+          <option value="" disabled>Select an author</option>
+          @for (author of authors(); track author.id) {
+            <option [value]="author.id">{{ author.firstName }} {{ author.lastName }}</option>
+          }
+        </select>
+        @if (!authorsLoading() && authors().length === 0) {
+          <p class="field-hint">Add an author below before adding a book.</p>
+        }
 
         <div class="form-row">
           <div>
@@ -139,6 +207,43 @@
 
         <button class="button button-primary submit-button" type="submit" [disabled]="bookForm.invalid || saving()">
           {{ saving() ? 'Adding book…' : 'Add to the shelf' }}
+          <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <div class="panel-divider"></div>
+      <p class="eyebrow">GROW THE COMMUNITY</p>
+      <h2 id="add-author-title">Add an author</h2>
+      <form (ngSubmit)="addAuthor(authorForm)" #authorForm="ngForm" aria-labelledby="add-author-title">
+        <label for="firstName">First name</label>
+        <input
+          id="firstName"
+          name="firstName"
+          type="text"
+          [(ngModel)]="newAuthor.firstName"
+          required
+          maxlength="100"
+        />
+
+        <label for="lastName">Last name</label>
+        <input
+          id="lastName"
+          name="lastName"
+          type="text"
+          [(ngModel)]="newAuthor.lastName"
+          required
+          maxlength="100"
+        />
+
+        <label for="age">Age</label>
+        <input id="age" name="age" type="number" [(ngModel)]="newAuthor.age" min="0" step="1" required />
+
+        <button
+          class="button button-primary submit-button"
+          type="submit"
+          [disabled]="authorForm.invalid || savingAuthor()"
+        >
+          {{ savingAuthor() ? 'Adding author…' : 'Add author' }}
           <span aria-hidden="true">↗</span>
         </button>
       </form>

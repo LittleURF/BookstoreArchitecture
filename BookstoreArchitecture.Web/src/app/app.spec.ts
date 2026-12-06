@@ -17,11 +17,28 @@ describe('App', () => {
 
     fixture.detectChanges();
     http.expectOne('/books').flush([
-      { id: 'book-1', title: 'The Dispossessed', pageCount: 387, price: 14.5 },
+      {
+        id: 'book-1',
+        title: 'The Dispossessed',
+        pageCount: 387,
+        price: 14.5,
+        currencyCode: 'USD',
+        authorId: 'author-1',
+      },
+    ]);
+    http.expectOne('/authors').flush([
+      {
+        id: 'author-1',
+        firstName: 'Ursula',
+        lastName: 'Le Guin',
+        age: 88,
+        books: [],
+      },
     ]);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('The Dispossessed');
+    expect(fixture.nativeElement.textContent).toContain('Ursula Le Guin');
     expect(fixture.nativeElement.textContent).toContain('387 pages');
     http.verify();
   });

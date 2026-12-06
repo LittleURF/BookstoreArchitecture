@@ -1,4 +1,5 @@
 ﻿using BookstoreArchitecture.Domain.ValueObjects;
+using BookstoreArchitecture.Domain.Aggregates.AuthorAggregate;
 
 namespace BookstoreArchitecture.Domain.Aggregates.BookAggregate
 {
@@ -8,6 +9,8 @@ namespace BookstoreArchitecture.Domain.Aggregates.BookAggregate
         public string Title { get; private set; }
         public PageCount PageCount { get; private set; }
         public Price Price { get; private set; }
+        public Guid? AuthorId { get; private set; }
+        public Author? Author { get; private set; }
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
         private Book()
@@ -16,12 +19,13 @@ namespace BookstoreArchitecture.Domain.Aggregates.BookAggregate
             
         }
 
-        public Book(string title, int pageCount, decimal price, string currencyCode)
+        public Book(string title, int pageCount, decimal price, string currencyCode, Guid? authorId = null)
         {
             Id = Guid.NewGuid();
             Title = title;
             PageCount = new(pageCount);
             Price = new(price, currencyCode);
+            AuthorId = authorId;
         }
 
         public void UpdateToPremium()

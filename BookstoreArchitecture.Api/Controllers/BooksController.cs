@@ -38,6 +38,7 @@ namespace BookstoreArchitecture.Controllers
                 request.PageCount,
                 request.Price,
                 request.CurrencyCode,
+                request.AuthorId,
                 cancellationToken);
 
             var response = ToApiDto(book);
@@ -52,6 +53,6 @@ namespace BookstoreArchitecture.Controllers
         }
 
         private static BookDto ToApiDto(ApplicationBookDto book) =>
-            new(book.Id, book.Title, book.PageCount, book.Price, book.CurrencyCode);
+            new(book.Id, book.Title, book.PageCount, book.Price, book.CurrencyCode, book.AuthorId);
     }
 }

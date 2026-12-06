@@ -12,6 +12,7 @@ namespace BookstoreArchitecture.Api
             var (status, title) = exception switch
             {
                 BookNotFoundException => (StatusCodes.Status404NotFound, "Book not found"),
+                AuthorNotFoundException => (StatusCodes.Status404NotFound, "Author not found"),
                 InvalidPagesCountException => (StatusCodes.Status500InternalServerError, "Invalid amount of pages in a book"),
                 DbException => (StatusCodes.Status500InternalServerError, "Db error"),
                 _ => (StatusCodes.Status500InternalServerError, "Unknown internal error"),

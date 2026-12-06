@@ -1,4 +1,5 @@
 ﻿using BookstoreArchitecture.Domain.Aggregates.BookAggregate;
+using BookstoreArchitecture.Domain.Aggregates.AuthorAggregate;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookstoreArchitecture.Infrastructure
@@ -6,6 +7,7 @@ namespace BookstoreArchitecture.Infrastructure
     public class BookstoreDbContext : DbContext
     {
         public DbSet<Book> Books { get; set; }
+        public DbSet<Author> Authors { get; set; }
 
         public BookstoreDbContext(DbContextOptions<BookstoreDbContext> options): base(options)
         {
@@ -27,6 +29,17 @@ namespace BookstoreArchitecture.Infrastructure
                 });
 
                 book.Ignore("DomainEvents");
+
+                book.HasOne(book => book.Author)
+                    .WithMany(author => author.Books)
+                    .HasForeignKey(book => book.AuthorId)
+                    .IsRequired(false)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Author>(author =>
+            {
+                author.Ignore("DomainEvents");
             });
 
 
