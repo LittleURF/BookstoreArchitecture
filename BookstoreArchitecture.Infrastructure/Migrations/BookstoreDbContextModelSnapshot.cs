@@ -79,7 +79,10 @@ namespace BookstoreArchitecture.Infrastructure.Migrations
 
                     b.HasIndex("AuthorId");
 
-                    b.ToTable("Books");
+                    b.ToTable("Books", t =>
+                        {
+                            t.HasCheckConstraint("ck_price_not_forbidden", "Price != 67");
+                        });
                 });
 
             modelBuilder.Entity("BookstoreArchitecture.Domain.Aggregates.BookAggregate.Book", b =>

@@ -16,6 +16,7 @@ namespace BookstoreArchitecture.Infrastructure
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+
             modelBuilder.Entity<Book>(book =>
             {
                 book.Property(book => book.PageCount)
@@ -27,6 +28,9 @@ namespace BookstoreArchitecture.Infrastructure
                     price.Property(p => p.Amount).HasColumnName("Price");
                     price.Property(p => p.CurrencyCode).HasColumnName("CurrencyCode");
                 });
+
+
+                book.ToTable(table => table.HasCheckConstraint("ck_price_not_forbidden", "Price != 67"));
 
                 book.Ignore("DomainEvents");
 
