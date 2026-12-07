@@ -1,11 +1,6 @@
 alt + . - copilot suggestion
 
-6. Expand Domain/Application/(Infra/API by extension) project
-    - Add Author model (seperate table), availability(maybe)
-    - Add business / SQL constraint, price cannot be equal to 67$.
-
-7. Use proper configuration with Azure? configuration NOT based only on appsettings..?
-8. Use KeyVault for Postgres access or smth. 
+8. Use KeyVault for Postgres connection string, and fetch it on some endpoint, as a test. Will need some auth setup?
 9. Add auth (in some form. Allow GET for all, POST/DELETE only for X)
 11. Add ServiceBus
     - Add an azure function or smth to emit a message BOOK_POPULARITY_CHANGED (low/medium/big)
