@@ -3,7 +3,6 @@ using BookstoreArchitecture.Application.Repositories;
 using BookstoreArchitecture.Application.Services;
 using BookstoreArchitecture.Infrastructure;
 using BookstoreArchitecture.Infrastructure.Repositories;
-using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,9 +18,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-builder.Services.AddDbContext<BookstoreDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Bookstore"))
-);
+await builder.Services.AddInfrastructureAsync(builder.Configuration, builder.Environment);
 
 var app = builder.Build();
 

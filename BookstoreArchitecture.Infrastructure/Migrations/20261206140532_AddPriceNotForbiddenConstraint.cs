@@ -15,7 +15,7 @@ namespace BookstoreArchitecture.Infrastructure.Migrations
             migrationBuilder.AddCheckConstraint(
                 name: "ck_price_not_forbidden",
                 table: "Books",
-                sql: "Price != 67");
+                sql: "\"Price\" != 67");
         }
 
         /// <inheritdoc />

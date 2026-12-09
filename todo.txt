@@ -1,14 +1,14 @@
 alt + . - copilot suggestion
 
-8. Use KeyVault for Postgres connection string, and fetch it on some endpoint, as a test. Will need some auth setup?
-9. Add auth (in some form. Allow GET for all, POST/DELETE only for X)
-11. Add ServiceBus
-    - Add an azure function or smth to emit a message BOOK_POPULARITY_CHANGED (low/medium/big)
-    - Add a handler of that message (increase price.)
-12. Add some simple file upload & download with blob storage. 
+
+12. Add some simple & then not so simple file upload & serving.
 
 
 And thats it!!!
+
+
+
+
 
 
 
@@ -17,9 +17,13 @@ https://github.com/dotnet-architecture/eShopOnContainers/tree/dev/src/Services/O
 
 
 
-
-
-
+If I ever want to mess further with azure
+postgres costs a lot!
+8. Use KeyVault for Postgres connection string, and fetch it on some endpoint, as a test. Will need some auth setup?
+9. Add auth (in some form. Allow GET for all, POST/DELETE only for X)
+11. Add ServiceBus
+    - Add an azure function or smth to emit a message BOOK_POPULARITY_CHANGED (low/medium/big)
+    - Add a handler of that message (increase price.)
 
 
 
