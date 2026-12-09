@@ -1,8 +1,6 @@
 alt + . - copilot suggestion
 
 
-12. Add some simple & then not so simple file upload & serving.
-
 
 And thats it!!!
 
